@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Aplicación para consultar el clima con autenticación de Google">
+  <meta name="theme-color" content="#4285F4">
+  <title>ClimaApp | Consulta el clima</title>
+
+  <!-- Preconexión para mejorar rendimiento -->
+  <link rel="preconnect" href="https://www.gstatic.com">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <!-- Fuentes -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://img.icons8.com/color/48/000000/cloud.png" type="image/png">
+
+  <!-- Hojas de estilo -->
+  <link rel="stylesheet" href="../public/css/styles.css">
+</head>
+
+<body>
+  <div class="login-container">
+    <div class="login-box" id="login-box">
+      <div class="logo" aria-label="Logo de ClimaApp">
+        <i class="fas fa-cloud-sun" aria-hidden="true"></i>
+        <h1>ClimaApp</h1>
+      </div>
+
+      <div class="welcome-message">
+        <h2>Bienvenido</h2>
+        <p>Inicia sesión para consultar el clima en tu ubicación</p>
+      </div>
+
+      <!-- Formulario de Email/Contraseña -->
+      <form id="email-login-form" class="login-form">
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" required placeholder="tu@email.com">
+        </div>
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <input type="password" id="password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="email-btn">
+          <i class="fas fa-envelope"></i> Iniciar sesión
+        </button>
+        <p class="form-footer">
+          ¿No tienes cuenta? <a href="#" id="show-register-modal">Regístrate</a><br>
+          <a href="#" id="forgot-password">¿Olvidaste tu contraseña?</a>
+        </p>
+      </form>
+
+      <div class="separator">
+        <span>o</span>
+      </div>
+
+      <!-- Botón de Google -->
+      <button id="google-signin" class="google-btn" aria-label="Iniciar sesión con Google">
+        <img src="https://img.icons8.com/color/48/000000/google-logo.png" alt="Logo de Google" width="24" height="24"
+          loading="lazy">
+        <span>Continuar con Google</span>
+      </button>
+
+      <div class="footer">
+        <p>Al continuar, aceptas nuestros <a href="#" aria-label="Términos y condiciones">Términos</a> y <a href="#"
+            aria-label="Política de privacidad">Privacidad</a></p>
+      </div>
+    </div>
+
+    <div id="weather-container" class="hidden">
+      <div class="weather-header">
+        <h2>Clima en tu ubicación</h2>
+        <button id="signout-btn" class="signout-btn" aria-label="Cerrar sesión">
+          <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Cerrar sesión
+        </button>
+      </div>
+      <div id="weather-info" role="region" aria-live="polite"></div>
+      <div id="user-info" class="user-info" role="region" aria-label="Información del usuario"></div>
+    </div>
+  </div>
+
+  <!-- Modal de Registro -->
+  <div id="register-modal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close-modal">&times;</span>
+      <h2>Crear nueva cuenta</h2>
+      <form id="register-form" class="register-form">
+        <div class="form-group">
+          <label for="register-email">Correo electrónico</label>
+          <input type="email" id="register-email" required placeholder="tu@email.com">
+        </div>
+        <div class="form-group">
+          <label for="register-password">Contraseña</label>
+          <input type="password" id="register-password" required placeholder="Mínimo 6 caracteres" minlength="6">
+        </div>
+        <div class="form-group">
+          <label for="confirm-password">Confirmar contraseña</label>
+          <input type="password" id="confirm-password" required placeholder="Repite tu contraseña" minlength="6">
+        </div>
+        <button type="submit" class="register-btn">
+          <i class="fas fa-user-plus"></i> Registrarse
+        </button>
+        <div id="register-message" class="message hidden"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  <script src="../public/script.js"></script>
+</body>
+</html>
